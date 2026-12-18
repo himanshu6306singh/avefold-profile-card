@@ -60,7 +60,8 @@
     .tag { border: 1px solid var(--line); background: var(--soft); border-radius: 8px; padding: 7px 11px; font-size: .85rem; font-weight: 600; }
     .action { display: inline-flex; gap: 9px; align-items: center; justify-content: center; margin-top: 24px; border: 0; border-radius: 11px; padding: 12px 17px; background: var(--button); color: var(--button-ink); font-weight: 650; font-size: .9rem; }
     .action:hover { filter: brightness(1.1); }
-    .theme:hover { background: var(--soft); }
+    .theme:hover, .theme[aria-pressed="true"] { background: var(--soft); }
+    .theme[aria-pressed="true"] { border-color: var(--accent); }
     .focus { color: var(--muted); line-height: 1.6; margin: 0 0 22px; }
     .feedback { min-height: 1.2em; color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
     footer { border-top: 1px solid var(--line); padding: 18px 0 24px; display: flex; justify-content: space-between; color: var(--muted); font-size: .78rem; gap: 12px; }
@@ -118,11 +119,9 @@
   <script>
     const root = document.documentElement;
     const themeButton = document.getElementById('theme');
-    const themeLabel = document.getElementById('theme-label');
     function syncTheme() {
       const dark = root.dataset.theme === 'dark';
       themeButton.setAttribute('aria-pressed', String(dark));
-      themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
     }
     syncTheme();
     themeButton.addEventListener('click', () => {
@@ -143,6 +142,7 @@ Professional focus: ${read('.focus')}`;
     document.getElementById('copy').addEventListener('click', async () => {
       clearTimeout(feedbackTimer);
       const profileText = getProfileText();
+      feedback.textContent = '';
       try {
         if (!navigator.clipboard) throw new Error('Clipboard unavailable');
         await navigator.clipboard.writeText(profileText);

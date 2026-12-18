@@ -78,3 +78,14 @@ test('copy failure is reported accurately', async () => {
   await state.element('copy').click();
   assert.match(state.element('feedback').textContent, /unavailable/);
 });
+
+test('saved theme overrides system preference on a fresh load', () => {
+  assert.equal(setup('dark', false).document.documentElement.dataset.theme, 'dark');
+});
+
+test('clipboard rejection uses the fallback', async () => {
+  const state = setup();
+  state.context.navigator.clipboard.writeText = async () => { throw new Error('Denied'); };
+  await state.element('copy').click();
+  assert.match(state.element('feedback').textContent, /copied/);
+});
