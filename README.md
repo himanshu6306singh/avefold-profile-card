@@ -36,6 +36,7 @@ The tests use Node's built-in test runner and a simulated DOM to check theme sel
 ## Project structure
 
 - `index.html` contains the page, styles and browser logic.
+- `profile-portrait.jpg` is an AI-generated professional portrait based on the supplied reference.
 - `tests/profile.test.cjs` contains automated behavior tests.
 
 ## Browser notes
