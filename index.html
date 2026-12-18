@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Himanshu Singh — Developer Profile</title>
+  <script>
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('profile-theme'); } catch {}
+    const systemDark = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme : systemDark ? 'dark' : 'light';
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --bg: #f2f1eb; --ink: #202c29; --muted: #53635c;
+      --card: #fffef9; --line: #d4dbcf; --soft: #e9eee4;
+      --accent: #245b47; --button: #245b47; --button-ink: #fffef9;
+      --shadow: 0 20px 60px #24362b14;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #141e1b; --ink: #edf2e8; --muted: #b3c3b8;
+      --card: #202d27; --line: #405148; --soft: #293a31;
+      --accent: #a5dbb9; --button: #a5dbb9; --button-ink: #17261d;
+      --shadow: 0 20px 60px #0003;
+    }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .2s, color .2s;
+    }
+    .shell { width: min(100% - 48px, 960px); margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.035em; }
+    .mark { width: 36px; height: 36px; display: grid; place-items: center; background: var(--accent); color: var(--card); border-radius: 11px; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .theme { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 30px; padding: 9px 15px; font-size: .85rem; font-weight: 600; }
+    svg { display: block; }
+    main { padding: 34px 0 40px; }
+    .eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .17em; color: var(--accent); font-weight: 750; margin: 0 0 13px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(2.7rem, 7vw, 5rem); letter-spacing: -.065em; line-height: 1; margin: 0; }
+    .intro { color: var(--muted); margin: 14px 0 30px; font-size: 1.05rem; line-height: 1.6; }
+    .card { display: grid; grid-template-columns: 40% 60%; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 25px; box-shadow: var(--shadow); }
+    .art { background: #c6d7bd; position: relative; min-height: 390px; overflow: hidden; display: flex; align-items: stretch; }
+    .art > svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+    .art-label { position: absolute; left: 20px; bottom: 18px; background: #f8faed; color: #294536; padding: 6px 10px; border-radius: 20px; font-size: .65rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .details { padding: clamp(24px, 4vw, 44px); }
+    .status { display: inline-flex; align-items: center; gap: 8px; background: var(--soft); color: var(--accent); padding: 7px 12px; border-radius: 20px; font-size: .75rem; font-weight: 700; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4d9b65; }
+    h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: -.065em; line-height: 1.1; margin: 17px 0 4px; }
+    .role { color: var(--accent); font-weight: 650; margin: 0; font-size: 1.04rem; }
+    .bio { color: var(--muted); line-height: 1.6; margin: 16px 0 22px; }
+    .skills { border-top: 1px solid var(--line); padding-top: 18px; }
+    h3 { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { border: 1px solid var(--line); background: var(--soft); border-radius: 8px; padding: 7px 11px; font-size: .85rem; font-weight: 600; }
+    .action { display: inline-flex; gap: 9px; align-items: center; justify-content: center; margin-top: 24px; border: 0; border-radius: 11px; padding: 12px 17px; background: var(--button); color: var(--button-ink); font-weight: 650; font-size: .9rem; }
+    .action:hover { filter: brightness(1.1); }
+    .theme:hover { background: var(--soft); }
+    .focus { color: var(--muted); line-height: 1.6; margin: 0 0 22px; }
+    .feedback { min-height: 1.2em; color: var(--muted); font-size: .8rem; margin: 8px 0 0; }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 24px; display: flex; justify-content: space-between; color: var(--muted); font-size: .78rem; gap: 12px; }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 32px, 480px); }
+      header { padding: 18px 0; } main { padding: 20px 0 28px; }
+      .card { grid-template-columns: 1fr; border-radius: 20px; }
+      .art { min-height: 0; aspect-ratio: 1 / .9; }
+      footer { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span>
+        Profile Studio
+      </div>
+      <button class="theme" id="theme" type="button" aria-pressed="false">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </header>
+    <main>
+      <p class="eyebrow">Developer portfolio / 001</p>
+      <h1>Personal profile</h1>
+      <p class="intro">A snapshot of the person behind the code.</p>
+      <article class="card" aria-labelledby="name">
+        <div class="art">
+          <svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated abstract portrait of Himanshu Singh">
+            <defs>
+              <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#719372" opacity=".5"/></pattern>
+              <clipPath id="portrait"><rect width="360" height="420"/></clipPath>
+            </defs>
+            <g clip-path="url(#portrait)">
+              <rect width="360" height="420" fill="#c6d7bd"/>
+              <rect width="360" height="420" fill="url(#dots)"/>
+              <circle cx="180" cy="187" r="132" fill="#e7e9ca"/>
+              <g fill="none" stroke="#789678" stroke-width="1.2" opacity=".8">
+                <circle cx="180" cy="187" r="147"/><circle cx="180" cy="187" r="158"/>
+                <path d="M-25 300 Q65 237 112 281 M248 281 Q302 237 390 300"/>
+              </g>
+              <path d="M26 430 Q34 337 112 308 L148 294 H212 L248 308 Q326 337 334 430" fill="#315a49"/>
+              <path d="M147 252 L145 305 Q180 337 215 305 L211 252" fill="#c78361"/>
+              <path d="M115 164 Q111 104 163 93 Q220 82 244 130 L244 196 Q240 251 204 273 Q180 288 154 269 Q118 242 115 190Z" fill="#dfa17a"/>
+              <path d="M113 183 Q96 150 111 119 Q124 88 156 85 Q195 64 232 95 Q256 111 249 170 L240 184 L232 144 Q203 148 173 119 Q154 149 120 153 L122 185Z" fill="#293c35"/>
+              <path d="M121 182 Q106 171 108 193 Q111 209 126 208 M238 182 Q252 171 251 193 Q247 209 236 208" fill="#d3906b"/>
+              <g fill="none" stroke="#503d32" stroke-width="3" stroke-linecap="round">
+                <path d="M137 173 Q149 167 160 172 M198 172 Q211 167 222 174"/>
+                <path d="M142 187 Q150 182 158 187 M201 187 Q210 182 218 187"/>
+                <path d="M178 187 L173 213 L183 215 M163 231 Q180 241 198 230"/>
+              </g>
+              <path d="M145 298 L180 329 L215 298 L236 316 L209 363 L180 336 L151 363 L123 316Z" fill="#527764"/>
+              <path d="M180 336 V420" stroke="#203e32" stroke-width="3"/>
+              <path d="M53 385 Q78 345 103 337 M307 385 Q282 345 257 337" fill="none" stroke="#70917a" stroke-width="2"/>
+            </g>
+          </svg>
+          <span class="art-label">Portrait / 01</span>
+        </div>
+        <div class="details">
+          <span class="status"><span class="dot" aria-hidden="true"></span> 1.5+ years of experience</span>
+          <h2 id="name">Himanshu Singh</h2>
+          <p class="role">Backend Software Engineer</p>
+          <p class="bio">Professional focus</p>
+          <p class="focus">Scalable backend systems, microservices and API development.</p>
+          <section class="skills" aria-labelledby="skills-title">
+            <h3 id="skills-title">Technical skills</h3>
+            <div class="tags"><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div>
+          </section>
+          <button class="action" type="button" id="copy">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+            Copy profile
+          </button>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+    </main>
+    <footer><span>Profile Studio</span><span>Built for the web</span></footer>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme');
+    const themeLabel = document.getElementById('theme-label');
+    function syncTheme() {
+      const dark = root.dataset.theme === 'dark';
+      themeButton.setAttribute('aria-pressed', String(dark));
+      themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+    }
+    syncTheme();
+    themeButton.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch {}
+      syncTheme();
+    });
+    const feedback = document.getElementById('feedback');
+    function getProfileText() {
+      const read = selector => document.querySelector(selector).textContent.trim();
+      const skills = Array.from(document.querySelectorAll('.tag'), tag => tag.textContent.trim()).join(', ');
+      return `${read('#name')} — ${read('.role')}
+${read('.status')}
+Skills: ${skills}
+Professional focus: ${read('.focus')}`;
+    }
+    let feedbackTimer;
+    document.getElementById('copy').addEventListener('click', async () => {
+      clearTimeout(feedbackTimer);
+      const profileText = getProfileText();
+      try {
+        if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(profileText);
+        feedback.textContent = 'Profile copied to clipboard.';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = profileText;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch {}
+        field.remove();
+        document.getElementById('copy').focus();
+        feedback.textContent = copied ? 'Profile copied to clipboard.' : 'Copy unavailable in this browser.';
+      }
+      feedbackTimer = setTimeout(() => { feedback.textContent = ''; }, 3500);
+    });
+  </script>
+</body>
+</html>
